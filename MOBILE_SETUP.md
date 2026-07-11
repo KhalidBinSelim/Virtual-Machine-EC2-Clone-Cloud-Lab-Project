@@ -2,7 +2,7 @@
 
 Access your EC2 console and manage VMs from your phone or tablet on the same WiFi network.
 
-## Quick Setup (5 minutes)
+## Quick Setup
 
 ### Step 1: Get Your Computer's IP Address
 
@@ -147,7 +147,3 @@ export default defineConfig({
 ```
 
 Then restart with `npm start`.
-
----
-
-**Enjoy managing your cloud infrastructure from anywhere on your network!** 🌐
