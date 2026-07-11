@@ -1,0 +1,27 @@
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-aws text-aws-base text-aws-text bg-aws-bg m-0;
+  }
+  * {
+    @apply box-border;
+  }
+}
+
+@layer components {
+  .aws-scrollbar::-webkit-scrollbar {
+    width: 8px;
+  }
+  .aws-scrollbar::-webkit-scrollbar-track {
+    background: #f1f1f1;
+  }
+  .aws-scrollbar::-webkit-scrollbar-thumb {
+    background: #AAB7B8;
+    border-radius: 4px;
+  }
+}
