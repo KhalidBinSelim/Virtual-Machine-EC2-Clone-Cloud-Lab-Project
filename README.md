@@ -2,108 +2,321 @@
 
 ## Overview
 
-The Mini-EC2 Cloud Provisioning Platform is a full-stack, AWS-like cloud provisioning system built to simulate an Amazon EC2 environment locally. It provides a web-based dashboard allowing users to launch, manage, and connect to virtual machines (VMs) running on the host system.
+Mini-EC2 Cloud Provisioning Platform is a full-stack cloud computing project that simulates the core functionality of Amazon EC2 in a local environment. The platform enables users to provision, manage, and access virtual machines through a modern web interface while demonstrating fundamental cloud computing concepts such as virtualization, instance lifecycle management, authentication, SSH connectivity, and resource allocation.
 
-Leveraging Node.js, React, VirtualBox, and Vagrant, this platform offers a seamless experience for provisioning real VMs with dynamic resource allocation, SSH key generation, and an integrated in-browser terminal via WebSockets. It also supports multi-user isolation and authentication, enabling multiple users on a local area network to provision and manage their own isolated instances.
+Built with React, Node.js, VirtualBox, and Vagrant, the system provisions real virtual machines on the host machine and provides a complete cloud-like management experience through a browser. It also supports multi-user environments where each user manages their own isolated virtual instances securely.
+
+This project was developed as part of a Cloud Computing laboratory project to demonstrate the implementation of Infrastructure as a Service (IaaS) concepts using open-source technologies.
+
+---
+
+## Demonstration
+
+Project demonstration video:
+
+https://youtu.be/6GZh7w6CvGA
+
+The demonstration covers:
+
+- User registration and authentication
+- Launching new virtual machine instances
+- Configuring CPU and memory allocation
+- Managing instance lifecycle
+- Accessing virtual machines through the integrated web terminal
+- Multi-user instance isolation
+- Complete end-to-end workflow
+
+---
 
 ## Features
 
-- **Real VM Provisioning:** Dynamically provisions real virtual machines using Vagrant and VirtualBox.
-- **In-Browser SSH Terminal:** Connect directly to running instances from the web dashboard using a fully integrated `xterm.js` terminal over WebSockets (`socket.io` and `ssh2`).
-- **Multi-User Isolation:** JWT-based authentication system ensures users can only view and manage their own instances.
-- **Instance Lifecycle Management:** Start, stop, and terminate instances directly from the UI.
-- **Dynamic Resource Allocation:** Customize CPU cores and RAM during instance launch.
-- **Automated SSH Key Generation:** Automatically generates unique RSA key pairs for each instance, injecting public keys into the VM and providing private keys for download.
-- **AWS-Style UI:** A clean, responsive dashboard designed to mimic the AWS EC2 management console.
+- Real virtual machine provisioning using Vagrant and VirtualBox
+- Web-based cloud dashboard inspired by Amazon EC2
+- Secure JWT-based user authentication
+- Multi-user instance isolation
+- Dynamic CPU and RAM allocation during instance creation
+- Automated RSA SSH key generation for every instance
+- Browser-based SSH terminal using xterm.js
+- Real-time communication via WebSockets
+- Start, stop, restart, and terminate virtual machine instances
+- Downloadable private SSH keys
+- Persistent storage of users and instance metadata
+- Responsive and intuitive user interface
 
-## Architecture
+---
 
-- **Frontend:** React (Vite), Tailwind CSS, React Router, `xterm.js`, `socket.io-client`.
-- **Backend:** Node.js, Express, Socket.IO, `ssh2`, `child_process` (for Vagrant integration).
-- **Virtualization:** VirtualBox and Vagrant.
-- **Database:** JSON file-based persistence for users and instance metadata.
+## System Architecture
+
+```
+                +----------------------+
+                |    React Frontend    |
+                +----------+-----------+
+                           |
+                     REST API / WebSocket
+                           |
+                +----------v-----------+
+                |  Node.js + Express   |
+                |      Backend         |
+                +----------+-----------+
+                           |
+          +----------------+----------------+
+          |                                 |
+     Vagrant CLI                       Socket.IO
+          |                                 |
+     VirtualBox VM                  SSH2 Connection
+          |                                 |
+          +----------------+----------------+
+                           |
+                  Ubuntu Virtual Machine
+```
+
+---
+
+## Technology Stack
+
+### Frontend
+
+- React (Vite)
+- Tailwind CSS
+- React Router
+- Axios
+- xterm.js
+- socket.io-client
+
+### Backend
+
+- Node.js
+- Express.js
+- Socket.IO
+- ssh2
+- bcryptjs
+- jsonwebtoken
+
+### Virtualization
+
+- VirtualBox
+- Vagrant
+
+### Storage
+
+- JSON-based data persistence
+
+---
+
+## Core Functionalities
+
+### Virtual Machine Provisioning
+
+The platform dynamically creates virtual machines using Vagrant. Each instance is configured according to user-selected specifications including:
+
+- Operating System
+- CPU cores
+- Memory allocation
+
+Each VM is provisioned independently, allowing multiple users to launch isolated environments simultaneously.
+
+### Instance Lifecycle Management
+
+Users can manage the complete lifecycle of their virtual machines directly from the dashboard.
+
+Supported operations include:
+
+- Launch
+- Start
+- Stop
+- Restart
+- Terminate
+
+### Secure Authentication
+
+Authentication is implemented using JWT tokens and encrypted passwords using bcrypt. Every user has isolated access to only their own virtual machines.
+
+### Browser-Based SSH Terminal
+
+Instead of requiring external SSH clients, users can directly connect to their running virtual machines from the browser.
+
+The terminal is powered by:
+
+- xterm.js
+- Socket.IO
+- ssh2
+
+This provides a real-time interactive Linux terminal experience.
+
+### Automatic SSH Key Management
+
+For every newly created virtual machine, the platform automatically:
+
+- Generates a unique RSA key pair
+- Injects the public key into the virtual machine
+- Stores the private key securely
+- Allows users to download the private key when needed
+
+---
+
+## Project Structure
+
+```
+Mini-EC2-Cloud-Provisioning-Platform/
+│
+├── backend/
+│   ├── instances/
+│   ├── middleware/
+│   ├── routes/
+│   ├── utils/
+│   ├── server.js
+│   └── package.json
+│
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── context/
+│   │   ├── services/
+│   │   └── App.jsx
+│   └── package.json
+│
+└── README.md
+```
+
+---
 
 ## Prerequisites
 
-Before running the platform, ensure the host machine has the following installed:
+Before running the project, ensure the following software is installed:
 
-- **Linux OS** (Tested on Ubuntu/Debian)
-- **Node.js** (v16+ recommended)
-- **Vagrant**
-- **VirtualBox**
+- Linux (Ubuntu/Debian recommended)
+- Node.js 16 or later
+- npm
+- VirtualBox
+- Vagrant
+
+---
 
 ## Installation
 
-1. **Clone the repository:**
+### Clone the Repository
 
-   ```bash
-   git clone <repository-url>
-   cd mini-ec2
-   ```
+```bash
+git clone https://github.com/KhalidBinSelim/Virtual-Machine-EC2-Clone-Cloud-Lab-Project.git
 
-2. **Install Backend Dependencies:**
+cd Virtual-Machine-EC2-Clone-Cloud-Lab-Project
+```
 
-   ```bash
-   cd backend
-   npm install
-   ```
+### Install Backend Dependencies
 
-3. **Install Frontend Dependencies:**
+```bash
+cd backend
+npm install
+```
 
-   ```bash
-   cd ../frontend
-   npm install
-   ```
+### Install Frontend Dependencies
 
-## Usage
+```bash
+cd ../frontend
+npm install
+```
 
-### Starting the Backend Server
+---
 
-The backend server manages the API, WebSocket connections, and interacts with Vagrant.
+## Running the Project
+
+### Start the Backend
 
 ```bash
 cd backend
 npm start
 ```
 
-The backend server runs on `http://0.0.0.0:5000`.
+Backend server:
 
-### Starting the Frontend Development Server
+```
+http://0.0.0.0:5000
+```
+
+---
+
+### Start the Frontend
 
 ```bash
 cd frontend
 npm run dev
 ```
 
-The frontend server typically runs on `http://localhost:5173`. It is configured to be accessible over the local network.
+Frontend server:
 
-### Accessing the Platform
+```
+http://localhost:5173
+```
 
-Navigate to `http://localhost:5173` in your web browser. To allow others on your local network to access the platform, provide them with your host machine's IP address (e.g., `http://<your-ip>:5173`).
+The frontend is configured to be accessible from other devices on the same local network.
 
-### Creating an Account
+---
 
-Upon first visit, navigate to the "Create account" page to register. Subsequent logins will authenticate the user and isolate their instances.
+## Using the Platform
 
-## Project Structure
+1. Create a new user account.
+2. Log in using your credentials.
+3. Launch a new virtual machine.
+4. Select the desired operating system.
+5. Configure CPU cores and RAM.
+6. Wait for provisioning to complete.
+7. Access the virtual machine using the integrated terminal.
+8. Manage the instance through the dashboard.
+9. Download the generated SSH private key if external SSH access is required.
 
-- `backend/`
-  - `instances/`: Directory where Vagrant environments and SSH keys are dynamically generated.
-  - `middleware/`: Express middleware, including JWT authentication.
-  - `routes/`: API endpoints for authentication and instance management.
-  - `utils/`: Core logic for interacting with Vagrant, SSH generation, and data storage.
-  - `server.js`: Main Express and Socket.IO entry point.
-- `frontend/`
-  - `src/components/`: Reusable React components (Dashboard, Terminal, UI elements).
-  - `src/context/`: React context providers for Authentication and Flash Messages.
-  - `src/services/`: API client configurations using Axios.
+---
 
-## Implementation Details
+## Implementation Highlights
 
-- **Vagrant Integration:** The `shellManager.js` utilizes `child_process.spawn` and `child_process.exec` to execute Vagrant commands asynchronously. It dynamically generates `Vagrantfile` configurations based on user input for OS, CPU, and RAM.
-- **SSH Bridge:** The `server.js` establishes a WebSocket server. When a client requests a terminal connection, the backend authenticates the token, retrieves the instance's private key, detects the dynamically assigned SSH port, and establishes an SSH connection using the `ssh2` library. I/O streams are then piped between the SSH shell and the WebSocket.
-- **Authentication:** `bcryptjs` is used for password hashing, and `jsonwebtoken` secures API routes. The `AuthContext` on the frontend maintains the user's session.
+### Dynamic Vagrant Configuration
+
+The backend dynamically generates Vagrantfiles based on user-selected configuration options and executes Vagrant commands using Node.js child processes.
+
+### WebSocket-Based SSH Bridge
+
+A Socket.IO server establishes a secure communication channel between the browser and the virtual machine. The backend authenticates the user, retrieves the corresponding SSH key, identifies the assigned SSH port, and creates an SSH session using the ssh2 library.
+
+### User Isolation
+
+Each authenticated user can access only their own virtual machine instances. Authentication and authorization are enforced across both REST APIs and WebSocket connections.
+
+---
+
+## Learning Outcomes
+
+This project demonstrates practical implementation of several cloud computing concepts, including:
+
+- Infrastructure as a Service (IaaS)
+- Virtual machine provisioning
+- Virtualization technologies
+- Remote server management
+- Secure authentication and authorization
+- SSH communication
+- WebSockets
+- Full-stack web application development
+- Cloud resource management
+- Multi-user system design
+
+---
+
+## Future Improvements
+
+Potential future enhancements include:
+
+- Docker container support
+- Multiple operating system templates
+- Persistent virtual machine snapshots
+- Instance monitoring dashboard
+- Resource usage visualization
+- Role-based access control
+- Database integration using PostgreSQL or MongoDB
+- Public cloud deployment
+- Automated scaling policies
+- REST API documentation with Swagger
+
+
+---
 
 ## License
 
-This project is open-source and available under the MIT License.
+This project is licensed under the MIT License.
